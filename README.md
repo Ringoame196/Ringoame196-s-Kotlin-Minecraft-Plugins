@@ -1,0 +1,2 @@
+# Ringoame196-s-Kotlin-Minecraft-Plugins
+プログラミング学習初期にKotlinで作ったMinecraftプラグインのアーカイブです
