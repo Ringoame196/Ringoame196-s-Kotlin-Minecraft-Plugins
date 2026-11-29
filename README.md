@@ -26,3 +26,5 @@
 | [TypewriterChatDisplay](./TypewriterChatDisplay) | チャットメッセージを画面中央（サブタイトル）にタイプライター風に1文字ずつ表示するプラグイン |
 | [VirtualAthletics](./VirtualAthletics) | 仮想的なアスレチックコースの生成やプレイ機能を提供するプラグイン |
 | [wantedPoster](./wantedPoster) | プレイヤーの手配書（指名手配ポスター）を作成・掲示できるプラグイン |
+| [shop](./shop)| ショップを追加するプラグイン |
+| [s_lobby](./s_Lobby) | ロビーに必要な様々な機能を追加 |
