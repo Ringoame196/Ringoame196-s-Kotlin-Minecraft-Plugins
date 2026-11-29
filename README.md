@@ -1,6 +1,14 @@
 # Ringoame196-s-Kotlin-Minecraft-Plugins
 プログラミング学習初期にKotlinで作ったMinecraftプラグインのアーカイブです
 
+# Credits / 謝辞
+このプラグイン類は、以下のテンプレートおよびライブラリを利用・参考にさせていただいています。
+
+* [sya-ri/KotlinSpigotPluginTemplate](https://github.com/sya-ri/KotlinSpigotPluginTemplate)
+  * プロジェクトの初期構成およびビルド設定のベースとして利用（Public Archive）
+* [Minecrell/plugin-yml](https://github.com/Minecrell/plugin-yml) (The MIT License)
+  * `plugin.yml` の自動生成機能として利用
+
 | プラグイン名 | 説明 |
 | :--- | :--- |
 | [advancementWorldBorder](./advancementWorldBorder) | 進捗（アチーブメント）の達成状況に応じてワールドボーダーを拡張・変更するプラグイン |
