@@ -1,0 +1,2 @@
+# SpigotPluginTemplate
+ロビーに必要な様々な機能を追加
