@@ -1,0 +1,50 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import groovy.lang.Closure
+import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
+
+plugins {
+    kotlin("jvm") version "1.6.10"
+    id("net.minecrell.plugin-yml.bukkit") version "0.5.1"
+    id("com.github.ben-manes.versions") version "0.41.0"
+    id("com.palantir.git-version") version "0.12.3"
+    id("com.github.johnrengelman.shadow") version "7.1.2"
+    id("org.jmailen.kotlinter") version "3.8.0"
+}
+
+val gitVersion: Closure<String> by extra
+
+val pluginVersion: String by project.ext
+
+repositories {
+    mavenCentral()
+    maven(url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
+    maven(url = "https://oss.sonatype.org/content/groups/public/")
+}
+
+val shadowImplementation: Configuration by configurations.creating
+configurations["implementation"].extendsFrom(shadowImplementation)
+
+dependencies {
+    shadowImplementation(kotlin("stdlib"))
+    compileOnly("org.spigotmc:spigot-api:$pluginVersion-R0.1-SNAPSHOT")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.13.0")
+}
+
+configure<BukkitPluginDescription> {
+    main = "com.github.Ringoame196.Main"
+    version = gitVersion()
+    apiVersion = "1." + pluginVersion.split(".")[1]
+}
+
+tasks.withType<ShadowJar> {
+    configurations = listOf(shadowImplementation)
+    archiveClassifier.set("")
+    relocate("kotlin", "com.github.Ringoame196.libs.kotlin")
+    relocate("org.intellij.lang.annotations", "com.github.Ringoame196.libs.org.intellij.lang.annotations")
+    relocate("org.jetbrains.annotations", "com.github.Ringoame196.libs.org.jetbrains.annotations")
+}
+
+// buildタスクを実行した際に、自動的にshadowJar（依存関係入りJar）が作られるように紐付け
+tasks.named("build") {
+    dependsOn("shadowJar")
+}
